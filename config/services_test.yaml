@@ -1,0 +1,3 @@
+# Test services configuration
+services:
+    # Make repository services public for testing

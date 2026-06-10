@@ -1,0 +1,14 @@
+doctrine:
+    dbal:
+        # Use SQLite in-memory database for functional tests
+        url: 'sqlite:///:memory:'
+    orm:
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        auto_mapping: true
+        mappings:
+            Pokemons:
+                is_bundle: false
+                type: xml
+                dir: '%kernel.project_dir%/config/orm'
+                prefix: 'Pokemons\Domain'
+                alias: Pokemons

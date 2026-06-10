@@ -1,0 +1,33 @@
+version: '3.9'
+
+name: pokemons
+
+services:
+    db:
+        image: mysql:8.0
+        container_name: pokemons_db
+        restart: always
+        environment:
+            MYSQL_DATABASE: pokemons
+            MYSQL_ROOT_PASSWORD: pokemons
+            MYSQL_USER: pokemons
+            MYSQL_PASSWORD: pokemons
+        ports:
+            - "3306:3306"
+        volumes:
+            - db_data:/var/lib/mysql
+    php:
+        build:
+            context: ..
+            dockerfile: docker/Dockerfile
+            target: dev
+        container_name: pokemons_app
+        volumes:
+            - ..:/var/www
+        ports:
+            - "8000:8000"
+        depends_on:
+            - db
+
+volumes:
+    db_data:

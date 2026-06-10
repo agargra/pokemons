@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+#controllers:
+#    resource: routing.controllers
+
+api_v1_routes:
+    resource: '../src/Infrastructure/Symfony/Controller/Api/v1/'
+    type: attribute
+    prefix: /api/v1
+    name_prefix: api_v1_
+
+#api_v2_routes:
+#    resource: '../src/Infrastructure/Symfony/Controller/Api/v2/'
+#    type: attribute
+#    prefix: /api/v2
+#    name_prefix: api_v2_
